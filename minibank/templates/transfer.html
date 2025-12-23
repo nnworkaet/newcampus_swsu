@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Перевод - MiniBank{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>💸 Перевод денег</h1>
+    <p>Ваш баланс: <strong class="balance">{{ balance }} ₽</strong></p>
+</div>
+
+{% if message %}
+<div class="alert {% if '✅' in message %}alert-success{% else %}alert-error{% endif %}">
+    {{ message }}
+</div>
+{% endif %}
+
+<!-- Форма перевода -->
+<div class="transfer-form">
+    <form method="POST" action="{{ url_for('transfer') }}">
+        <!-- ❌ УЯЗВИМОСТЬ: Нет CSRF-токена -->
+
+        <div class="form-group">
+            <label for="recipient">Получатель:</label>
+            <input type="text" id="recipient" name="recipient"
+                   placeholder="Логин получателя" required>
+        </div>
+
+        <div class="form-group">
+            <label for="amount">Сумма (₽):</label>
+            <input type="number" id="amount" name="amount"
+                   min="1" max="{{ balance }}" placeholder="Сумма" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Перевести</button>
+    </form>
+</div>
+
+<div class="info-box">
+    <h3>ℹ️ Доступные пользователи:</h3>
+    <ul>
+        <li><code>alice</code></li>
+        <li><code>bob</code></li>
+        <li><code>admin</code></li>
+    </ul>
+</div>
+{% endblock %}

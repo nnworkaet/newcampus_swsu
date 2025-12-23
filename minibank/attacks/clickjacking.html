@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Игра: Поймай котика!</title>
+    <style>
+        .game {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            border: 2px solid #000;
+            margin: 50px auto;
+        }
+        .cat {
+            font-size: 80px;
+            cursor: pointer;
+        }
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0; /* Невидимый! */
+            z-index: 999;
+        }
+        /* Для демонстрации: показать iframe при наведении */
+        .game:hover iframe {
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎮 Игра: Поймай котика!</h1>
+    <div class="game">
+        <div class="cat">🐱</div>
+        <!-- Невидимый iframe с формой перевода -->
+        <iframe src="http://localhost:5000/transfer"></iframe>
+    </div>
+    <p>Наведите на игру — увидите скрытый iframe (в реальной атаке он полностью невидим)</p>
+</body>
+</html>

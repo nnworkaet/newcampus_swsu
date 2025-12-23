@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Гостевая книга - MiniBank{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>💬 Гостевая книга</h1>
+    <p>Оставьте свой комментарий</p>
+</div>
+
+<!-- Форма добавления комментария -->
+<div class="comment-form">
+    <form method="POST" action="{{ url_for('guestbook') }}">
+        <textarea name="text" placeholder="Ваш комментарий..." required></textarea>
+        <button type="submit" class="btn btn-primary">Отправить</button>
+    </form>
+</div>
+
+<!-- Поиск комментариев -->
+<div class="search-box">
+    <form method="GET" action="{{ url_for('search') }}">
+        <input type="text" name="q" placeholder="Поиск комментариев..."
+               value="{{ search_query if search_query else '' }}">
+        <button type="submit" class="btn btn-secondary">🔍 Найти</button>
+    </form>
+</div>
+
+{% if search_query %}
+<div class="search-results">
+    <!-- ❌ УЯЗВИМОСТЬ: Reflected XSS -->
+    Результаты поиска: <strong>{{ search_query|safe }}</strong>
+</div>
+{% endif %}
+
+<!-- Список комментариев -->
+<div class="comments-list">
+    <h2>Комментарии:</h2>
+
+    {% if comments %}
+        {% for comment in comments %}
+        <div class="comment">
+            <div class="comment-header">
+                <strong>{{ comment.author }}</strong>
+                <span class="comment-date">{{ comment.created_at }}</span>
+            </div>
+            <div class="comment-body">
+                <!-- ❌ УЯЗВИМОСТЬ: Stored XSS -->
+                {{ comment.text|safe }}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-comments">Пока нет комментариев</p>
+    {% endif %}
+</div>
+{% endblock %}

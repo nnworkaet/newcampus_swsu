@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Вход - MiniBank{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-box">
+        <h1>🏦 MiniBank</h1>
+        <h2>Вход в систему</h2>
+
+        {% if error %}
+        <div class="alert alert-error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group">
+                <label for="username">Логин:</label>
+                <input type="text" id="username" name="username" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Пароль:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+
+        <div class="test-accounts">
+            <h3>Тестовые аккаунты:</h3>
+            <ul>
+                <li><code>alice</code> / <code>password123</code></li>
+                <li><code>bob</code> / <code>qwerty</code></li>
+                <li><code>admin</code> / <code>admin2024</code></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

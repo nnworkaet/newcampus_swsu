@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MiniBank{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- ❌ УЯЗВИМОСТЬ: Нет CSP заголовка -->
+</head>
+<body>
+    <!-- Предупреждение о учебном проекте -->
+    <div class="warning-banner">
+        ⚠️ УЧЕБНОЕ ПРИЛОЖЕНИЕ С УЯЗВИМОСТЯМИ - НЕ ИСПОЛЬЗУЙТЕ В ПРОДАКШЕНЕ!
+    </div>
+
+    <div class="container">
+        <!-- Навигация -->
+        {% if session.username %}
+        <nav class="navbar">
+            <div class="nav-brand">🏦 MiniBank</div>
+            <div class="nav-links">
+                <a href="{{ url_for('guestbook') }}">💬 Гостевая книга</a>
+                <a href="{{ url_for('transfer') }}">💸 Перевод</a>
+                <a href="{{ url_for('profile') }}">👤 Профиль</a>
+                <a href="{{ url_for('logout') }}" class="logout">🚪 Выход</a>
+            </div>
+            <div class="nav-user">
+                Вы: <strong>{{ session.username }}</strong>
+                {% if session.is_admin %}
+                <span class="admin-badge">👑 Admin</span>
+                {% endif %}
+            </div>
+        </nav>
+        {% endif %}
+
+        <!-- Основной контент -->
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Футер -->
+        <footer>
+            <p>MiniBank © 2024 | Учебный проект по веб-безопасности</p>
+            <p style="color: #ff5252; font-weight: bold;">
+                ⚠️ Содержит намеренные уязвимости для обучения
+            </p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
